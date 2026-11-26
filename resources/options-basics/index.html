@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options Basics: How Contracts Work and What Moves Their Price | Maximum Business Management</title>
+<meta name="description" content="A plain-language introduction to option contracts, the factors that drive their price, and the risks every reader should understand first.">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo/mbm-logo-emerald.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A0A0A;--line:#1E1E1E;--emerald:#2E9E62;--gold:#C9A24B;--silver:#B8BCC2;--text:#D4D7DB;--muted:#8A8F95;
+    --serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--emerald)} a:hover{color:var(--gold)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  @media (min-width:768px){.wrap{padding:0 32px}}
+  header{border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+  .home img{height:30px;width:auto;display:block}
+  .lang{display:flex;align-items:center;gap:2px;font-size:.8rem;letter-spacing:.1em}
+  .lang button{background:none;border:0;color:var(--muted);font:inherit;letter-spacing:inherit;padding:6px 8px;cursor:pointer}
+  .lang button[aria-pressed="true"]{color:var(--emerald)} .lang button:hover{color:var(--gold)}
+  .lang .sep{color:var(--line)}
+  .guide{max-width:36em;margin:0 auto;padding:48px 0 96px}  /* about 65-70 characters per line */
+  .guide[hidden]{display:none}
+  .backlink{display:inline-block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--silver);margin-bottom:40px}
+  .backlink:hover{color:var(--gold)}
+  .backlink.end{margin:40px 0 0}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+  h1,h2{font-family:var(--serif);font-weight:500;color:var(--emerald);margin:0}
+  h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.12}
+  .summary{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--silver);margin:20px 0 0}
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:28px 0 40px}
+  .rule{width:64px;height:1px;background:var(--gold);border:0;margin:0}
+  .pdf{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--emerald);border:1px solid var(--emerald);padding:12px 18px}
+  .pdf:hover{background:var(--emerald);color:#0A0A0A}
+  .body h2{font-size:1.75rem;line-height:1.25;margin:44px 0 12px}
+  .body p{margin:0 0 18px}
+  .body .slogan{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--emerald);text-align:center;margin:48px 0 8px}
+  .disclaimer{font-size:.8rem;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:20px;margin-top:32px}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.82rem;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="home" href="../../index.html" aria-label="Maximum Business Management home" data-ui-attr="aria-label:home"><img src="../../assets/logo/mbm-logo-emerald.svg" alt=""></a>
+    <div class="lang" role="group" aria-label="Language" data-ui-attr="aria-label:lang">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <span class="sep" aria-hidden="true">|</span>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+    <article class="guide" lang="en" data-lang-block="en">
+      <a class="backlink" href="../../index.html#resources">&larr; Back to resources</a>
+      <p class="eyebrow">Volume II: Capital in Motion</p>
+      <h1>Options Basics: How Contracts Work and What Moves Their Price</h1>
+      <p class="summary">A plain-language introduction to option contracts, the factors that drive their price, and the risks every reader should understand first.</p>
+      <div class="meta-row"><hr class="rule"><a class="pdf" href="../../assets/pdf/Guide_05_Options_Basics_EN.pdf" download aria-label="Download PDF: Options Basics: How Contracts Work and What Moves Their Price">Download PDF</a></div>
+      <div class="body">
+        <p>An option is a contract whose value is derived from another asset, most often a stock. For that reason, options belong to a family of instruments called derivatives. This guide explains how a standard equity option works and what moves its price. It is educational, and it begins with an important point: options are leveraged instruments that carry real risk, and they are not suitable for every investor.</p>
+        <h2>What an option contract is</h2>
+        <p>An option gives its buyer the right, but not the obligation, to buy or sell an underlying asset at a fixed price on or before a set date. The seller, often called the writer, takes on the obligation to fulfill the contract if the buyer exercises it.</p>
+        <p>Two types exist. A call gives the right to buy; a put gives the right to sell. In the United States, one standard equity option contract controls 100 shares of the underlying stock.</p>
+        <h2>The vocabulary</h2>
+        <p>The strike price is the fixed price at which the shares could be bought or sold. The expiration date is the last day the contract exists, and the time remaining is often expressed as days to expiration, or DTE. The premium is the price of the contract, quoted per share. A premium of $2.00 therefore costs $200 for one contract, before fees.</p>
+        <p>Options are listed in an options chain, which shows each strike and expiration with a bid and an ask. The bid is the highest price a buyer is currently offering, and the ask is the lowest price a seller will accept. The gap between them, the spread, is a real cost of trading, and it tends to be wider in contracts that trade infrequently.</p>
+        <h2>A worked example</h2>
+        <p>Suppose a stock trades at $100, and a call option with a $100 strike expires in 30 days at a premium of $2.00 per share. The buyer pays $200 for one contract.</p>
+        <p>If the stock is at $105 at expiration, the call's intrinsic value is $5.00 per share, or $500. After subtracting the $200 premium, the gross gain is $300, before fees and taxes. The break-even point at expiration is the strike plus the premium, here $102. If the stock is at or below $100 at expiration, the contract expires worthless and the buyer loses the full $200. These figures are hypothetical and chosen only to show the arithmetic.</p>
+        <h2>What the premium is made of</h2>
+        <p>A premium has two parts. Intrinsic value is what the option would be worth if exercised right now: for a call, the stock price minus the strike, never below zero. Extrinsic value is everything above that, the price paid for time and uncertainty. An option that is out of the money has no intrinsic value, so its entire premium is extrinsic.</p>
+        <h2>What moves the price</h2>
+        <p>Three measures, often called the Greeks, help describe how a premium responds. Delta estimates how much the premium changes for each $1 move in the stock. Theta measures time decay, the extrinsic value that erodes as the clock runs down. It tends to accelerate as expiration approaches, which is why very short-dated contracts can lose value quickly even when the stock barely moves. Implied volatility reflects how much the market expects the stock to move. When it is high, premiums are more expensive.</p>
+        <p>Implied volatility often falls after a known event such as an earnings report, because the uncertainty has passed. A premium can therefore decline even when the stock moves in the direction the buyer expected.</p>
+        <h2>How the risk differs for buyers and sellers</h2>
+        <p>A buyer's maximum loss is the premium paid, which can mean losing the entire amount invested in a short period. A seller receives the premium but takes on the obligation. Depending on the strategy, a seller's potential loss can be many times the premium received, and for some positions it has no upper limit. Brokers assign approval levels for this reason, and the level granted should be respected as a safeguard.</p>
+        <h2>Using options responsibly</h2>
+        <p>Because a small amount of capital controls a large exposure, losses can arrive quickly. Several principles are widely discussed. Size each position so that a complete loss would be tolerable. Never use money needed for essential expenses or an emergency reserve. Understand the contract completely before opening it. Account for spreads, fees and taxes, which change the arithmetic. Some traders close positions before expiration rather than holding to the end, which keeps attention on the movement of the premium instead of on exercising the contract.</p>
+        <p>Before trading, read the options disclosure document that brokers provide, titled Characteristics and Risks of Standardized Options, and consider paper trading to learn the mechanics without committing capital. The tax treatment of options is complex and should be reviewed with a qualified professional.</p>
+        <p>Capital is fuel, and options are among the most powerful vehicles for using it. A powerful vehicle rewards knowledge and punishes carelessness.</p>
+        <p class="slogan">Fuel For Financial Freedom.</p>
+      </div>
+      <p class="disclaimer">Educational purposes only. Not legal, tax or investment advice.</p>
+      <a class="backlink end" href="../../index.html#resources">&larr; Back to resources</a>
+    </article>
+    <article class="guide" lang="es" data-lang-block="es" hidden>
+      <a class="backlink" href="../../index.html#resources">&larr; Volver a recursos</a>
+      <p class="eyebrow">Volumen II: Capital en movimiento</p>
+      <h1>Fundamentos de opciones: cómo funcionan los contratos y qué mueve su precio</h1>
+      <p class="summary">Una introducción en lenguaje claro a los contratos de opciones, los factores que determinan su precio y los riesgos que conviene entender primero.</p>
+      <div class="meta-row"><hr class="rule"><a class="pdf" href="../../assets/pdf/Guide_05_Fundamentos_de_Opciones_ES.pdf" download aria-label="Descargar PDF: Fundamentos de opciones: cómo funcionan los contratos y qué mueve su precio">Descargar PDF</a></div>
+      <div class="body">
+        <p>Una opción es un contrato cuyo valor se deriva de otro activo, casi siempre una acción. Por eso las opciones pertenecen a una familia de instrumentos llamados derivados. Esta guía explica cómo funciona una opción estándar sobre acciones y qué mueve su precio. Es de carácter educativo y parte de un punto importante: las opciones son instrumentos apalancados que conllevan un riesgo real y no son adecuadas para todos los inversionistas.</p>
+        <h2>Qué es un contrato de opción</h2>
+        <p>Una opción otorga a quien la compra el derecho, pero no la obligación, de comprar o vender un activo subyacente a un precio fijo, en una fecha determinada o antes de ella. Quien la vende, también llamado emisor, asume la obligación de cumplir el contrato si el comprador decide ejercerlo.</p>
+        <p>Existen dos tipos. La opción de compra (call) da el derecho a comprar; la opción de venta (put) da el derecho a vender. En Estados Unidos, un contrato estándar sobre acciones controla 100 acciones del activo subyacente.</p>
+        <h2>El vocabulario</h2>
+        <p>El precio de ejercicio (strike) es el precio fijo al que podrían comprarse o venderse las acciones. La fecha de vencimiento es el último día en que existe el contrato, y el tiempo restante suele expresarse como DTE, días para el vencimiento. La prima es el precio del contrato, cotizado por acción. Una prima de 2 dólares por acción equivale, por lo tanto, a 200 dólares por un contrato, antes de comisiones.</p>
+        <p>Las opciones se listan en una cadena de opciones (options chain), que muestra cada precio de ejercicio y cada vencimiento con su precio de compra (bid) y su precio de venta (ask). El precio de compra es el más alto que un comprador ofrece en ese momento, y el de venta es el más bajo que un vendedor acepta. La diferencia entre ambos, el diferencial (spread), es un costo real de operar y tiende a ser mayor en los contratos que se negocian con poca frecuencia.</p>
+        <h2>Un ejemplo numérico</h2>
+        <p>Supóngase que una acción cotiza a 100 dólares y que una opción de compra con precio de ejercicio de 100 dólares vence en 30 días, con una prima de 2 dólares por acción. El comprador paga 200 dólares por un contrato.</p>
+        <p>Si al vencimiento la acción está en 105 dólares, el valor intrínseco de la opción es de 5 dólares por acción, es decir, 500 dólares. Al restar la prima de 200 dólares, la ganancia bruta es de 300 dólares, antes de comisiones e impuestos. El punto de equilibrio al vencimiento es el precio de ejercicio más la prima, aquí 102 dólares. Si la acción está en 100 dólares o menos al vencimiento, el contrato vence sin valor y el comprador pierde los 200 dólares completos. Estas cifras son hipotéticas y sirven únicamente para mostrar la aritmética.</p>
+        <h2>De qué se compone la prima</h2>
+        <p>La prima tiene dos partes. El valor intrínseco es lo que valdría la opción si se ejerciera en ese momento: en una opción de compra, el precio de la acción menos el precio de ejercicio, sin bajar nunca de cero. El valor extrínseco es todo lo que excede esa cantidad, el precio que se paga por el tiempo y la incertidumbre. Una opción fuera del dinero (out of the money) no tiene valor intrínseco, por lo que toda su prima es extrínseca.</p>
+        <h2>Qué mueve el precio</h2>
+        <p>Tres medidas, conocidas como las "griegas", ayudan a describir cómo responde una prima. Delta estima cuánto cambia la prima por cada movimiento de 1 dólar en la acción. Theta mide el desgaste por el paso del tiempo, es decir, el valor extrínseco que se erosiona a medida que avanza el reloj. Tiende a acelerarse al acercarse el vencimiento, y por eso los contratos de muy corto plazo pueden perder valor con rapidez aunque la acción casi no se mueva. La volatilidad implícita refleja cuánto espera el mercado que se mueva la acción; cuando es alta, las primas son más caras.</p>
+        <p>La volatilidad implícita suele caer después de un evento conocido, como la publicación de resultados trimestrales, porque la incertidumbre ya pasó. Por eso una prima puede bajar incluso cuando la acción se mueve en la dirección que el comprador esperaba.</p>
+        <h2>Cómo difiere el riesgo entre compradores y vendedores</h2>
+        <p>La pérdida máxima de un comprador es la prima pagada, lo que puede significar perder todo lo invertido en poco tiempo. Un vendedor recibe la prima, pero asume la obligación. Según la estrategia, su pérdida potencial puede ser varias veces la prima recibida y, en ciertas posiciones, no tiene límite superior. Por esta razón los corredores asignan niveles de aprobación, y conviene respetar el nivel otorgado como una salvaguarda.</p>
+        <h2>Usar las opciones con responsabilidad</h2>
+        <p>Como una pequeña cantidad de capital controla una exposición grande, las pérdidas pueden llegar con rapidez. Varios principios se discuten con amplitud. Dimensionar cada posición de modo que una pérdida total sea tolerable. No usar dinero necesario para gastos esenciales ni para la reserva de emergencia. Comprender el contrato por completo antes de abrirlo. Tener en cuenta los diferenciales, las comisiones y los impuestos, que modifican la aritmética. Algunos operadores cierran las posiciones antes del vencimiento en lugar de mantenerlas hasta el final, lo que centra la atención en el movimiento de la prima y no en el ejercicio del contrato.</p>
+        <p>Antes de operar, conviene leer el documento de divulgación que entregan los corredores, titulado Characteristics and Risks of Standardized Options, y considerar la simulación (paper trading) para aprender la mecánica sin comprometer capital. El tratamiento fiscal de las opciones es complejo y debe revisarse con un profesional calificado.</p>
+        <p>El capital es combustible, y las opciones figuran entre los vehículos más potentes para utilizarlo. Un vehículo potente premia el conocimiento y castiga el descuido.</p>
+        <p class="slogan">Cataliza tu libertad financiera.</p>
+      </div>
+      <p class="disclaimer">Solo con fines educativos. No constituye asesoría legal, fiscal ni de inversión.</p>
+      <a class="backlink end" href="../../index.html#resources">&larr; Volver a recursos</a>
+    </article>
+</main>
+<footer><div class="wrap">&copy; 2026 Maximum Business Management</div></footer>
+<script>
+const UI = {"en": {"back": "Back to resources", "pdf": "Download PDF", "volume": "Volume", "lang": "Language", "home": "Maximum Business Management home"}, "es": {"back": "Volver a recursos", "pdf": "Descargar PDF", "volume": "Volumen", "lang": "Idioma", "home": "Inicio de Maximum Business Management"}};
+const TITLES = {"en": "Options Basics: How Contracts Work and What Moves Their Price", "es": "Fundamentos de opciones: cómo funcionan los contratos y qué mueve su precio"};
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.title = TITLES[lang] + " | Maximum Business Management";
+  document.querySelectorAll("[data-lang-block]").forEach(a => { a.hidden = a.dataset.langBlock !== lang; });
+  document.querySelectorAll("[data-ui-attr]").forEach(el => {
+    const [attr, key] = el.dataset.uiAttr.split(":");
+    el.setAttribute(attr, UI[lang][key]);
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("mbm-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+let saved = null;
+try { saved = localStorage.getItem("mbm-lang"); } catch (e) {}
+applyLang(saved === "es" ? "es" : "en");
+</script>
+</body>
+</html>

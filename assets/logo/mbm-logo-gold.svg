@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="166 114 402 180" role="img" aria-label="MBM">
+  <defs>
+    <!-- lower-left cut through the first M (the line starts at its lower-left corner) -->
+    <mask id="cutM" maskUnits="userSpaceOnUse" x="166" y="114" width="402" height="180">
+      <rect x="166" y="114" width="402" height="180" fill="#fff"/>
+      <polygon points="205,241 215,241 163,293 153,293" fill="#000"/>
+    </mask>
+    <!-- slash beside the arrow shaft through the B -->
+    <mask id="cutB" maskUnits="userSpaceOnUse" x="166" y="114" width="402" height="180">
+      <rect x="166" y="114" width="402" height="180" fill="#fff"/>
+      <polygon points="393,160 405,160 275,290 263,290" fill="#000"/>
+    </mask>
+    <!-- the B's upper counter interrupts the shaft -->
+    <mask id="cutShaft" maskUnits="userSpaceOnUse" x="166" y="114" width="402" height="180">
+      <rect x="166" y="114" width="402" height="180" fill="#fff"/>
+      <rect x="348.5" y="190.5" width="35" height="24" rx="5" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="#C9A24B" stroke="#C9A24B" stroke-width="2.5" stroke-linejoin="round">
+    <path mask="url(#cutM)" d="M174,165 H204 L239,216 L276,165 H306 V275 L271,240 V229 L269,229 L238,267 L206,227 V287 H174 Z"/>
+    <path mask="url(#cutB)" fill-rule="evenodd" d="M321,165 H390 Q416,165 416,189 V206 Q416,217 406,222 Q418,228 418,245 V254 C418,276 408,287 384,287 H321 Z M350,192 H377 Q382,192 382,197 V208 Q382,213 377,213 H350 Z M350,240 H377 Q382,240 382,245 V253 Q382,258 377,258 H350 Z"/>
+    <path d="M429,165 H459 L494,216 L531,165 H561 V287 H528 V231 L494,267 L461,229 V287 H429 Z"/>
+    <path mask="url(#cutShaft)" d="M304.5,273.5 L436.5,141.5 L438,155 L444.5,158.5 L448,123.5 L413,127 L417,135.5 L429,136 L298,267 Z"/>
+  </g>
+</svg>
