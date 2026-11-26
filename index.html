@@ -88,7 +88,11 @@
   .svc-group > summary .icon::before,.svc-group > summary .icon::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--gold);transition:transform .25s ease}
   .svc-group > summary .icon::after{transform:rotate(90deg)}
   .svc-group[open] > summary .icon::after{transform:rotate(0deg)}
-  .svc-group[open] .services{animation:fade .35s ease}
+  .svc-group[open] .services,.svc-group[open] > .group-body{animation:fade .35s ease}
+  .svc-group > .group-body{margin-top:8px}
+  .svc-group > .group-body.about{margin-top:36px}
+  .member .svc-group{max-width:560px;margin:8px auto 0}
+  .member .svc-group > .group-body{padding-top:28px}
   .services{margin-top:8px;border-top:1px solid var(--line)}
   .svc{border-bottom:1px solid var(--line)}
   .svc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:22px 4px}
@@ -241,8 +245,16 @@
         <hr class="rule">
         <p class="intro" data-i18n="resIntro"></p>
       </div>
-      <ul class="cards guide-cards" id="guide-cards"></ul>
-      <p class="fine" data-i18n="resFootnote"></p>
+      <details class="svc-group">
+        <summary>
+          <span class="group-label"><span class="when-closed" data-i18n="resShow"></span><span class="when-open" data-i18n="resHide"></span></span>
+          <span class="icon" aria-hidden="true"></span>
+        </summary>
+        <div class="group-body">
+          <ul class="cards guide-cards" id="guide-cards"></ul>
+          <p class="fine" data-i18n="resFootnote"></p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -252,13 +264,19 @@
         <p class="eyebrow" data-i18n="aboutEyebrow"></p>
         <h2 id="about-title" data-i18n="aboutTitle"></h2>
       </div>
-      <div class="about">
-        <div><div class="name">Hasan Lopez</div><hr class="rule"></div>
-        <div>
-          <p data-i18n="aboutP1"></p>
-          <p data-i18n="aboutP2"></p>
+      <details class="svc-group">
+        <summary>
+          <span class="group-label"><span class="when-closed" data-i18n="aboutShow"></span><span class="when-open" data-i18n="aboutHide"></span></span>
+          <span class="icon" aria-hidden="true"></span>
+        </summary>
+        <div class="group-body about">
+          <div><div class="name">Hasan Lopez</div><hr class="rule"></div>
+          <div>
+            <p data-i18n="aboutP1"></p>
+            <p data-i18n="aboutP2"></p>
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -267,6 +285,12 @@
       <p class="eyebrow" data-i18n="memEyebrow"></p>
       <h2 id="mem-title" data-i18n="memTitle"></h2>
       <hr class="rule">
+      <details class="svc-group">
+        <summary>
+          <span class="group-label"><span class="when-closed" data-i18n="memShow"></span><span class="when-open" data-i18n="memHide"></span></span>
+          <span class="icon" aria-hidden="true"></span>
+        </summary>
+        <div class="group-body">
       <p data-i18n="memBody"></p>
       <p class="fine" data-i18n="memNote"></p>
       <button type="button" class="btn" id="mem-open" aria-expanded="false" aria-controls="waitlist" data-i18n="memButton"></button>
@@ -283,6 +307,8 @@
         <p class="consent" data-i18n="memConsent"></p>
         <p class="msg" id="wl-msg" role="status"></p>
       </form>
+        </div>
+      </details>
     </div>
   </section>
 </main>
@@ -327,6 +353,12 @@ const COPY = {
     resTitle: "Free Resources",
     resIntro: "Practical guides on capital, markets and structure. Free to read and download.",
     resFootnote: "Educational purposes only. Not legal, tax or investment advice.",
+    resShow: "View the guides",
+    resHide: "Hide the guides",
+    aboutShow: "Read more",
+    aboutHide: "Show less",
+    memShow: "See membership details",
+    memHide: "Hide membership details",
     guideRead: "Read",
     guidePdf: "Download PDF",
     aboutEyebrow: "About",
@@ -395,6 +427,12 @@ const COPY = {
     resTitle: "Recursos gratuitos",
     resIntro: "Guías prácticas sobre capital, mercados y estructura. Gratis para leer y descargar.",
     resFootnote: "Solo con fines educativos. No constituye asesoría legal, fiscal ni de inversión.",
+    resShow: "Ver las guías",
+    resHide: "Ocultar las guías",
+    aboutShow: "Leer más",
+    aboutHide: "Mostrar menos",
+    memShow: "Ver detalles de la membresía",
+    memHide: "Ocultar detalles de la membresía",
     guideRead: "Leer",
     guidePdf: "Descargar PDF",
     aboutEyebrow: "Acerca de",
@@ -563,9 +601,25 @@ wlForm.addEventListener("submit", async e => {
   renderWlMsg();
 });
 
+/* Deep links: #resources, #about, #membership (and #what) open their dropdown and scroll to it. */
+function openFromHash(hash, instant) {
+  const id = (hash || location.hash).slice(1);
+  if (!["what", "resources", "about", "membership"].includes(id)) return;
+  const sec = document.getElementById(id);
+  const group = sec && sec.querySelector("details.svc-group");
+  if (!group) return;
+  group.open = true;
+  const calm = instant || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(() => sec.scrollIntoView({ behavior: calm ? "auto" : "smooth" }));
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => openFromHash(a.getAttribute("href"))));
+window.addEventListener("hashchange", () => openFromHash());
+
 let saved = null;
 try { saved = localStorage.getItem("mbm-lang"); } catch (e) {}
 applyLang(saved === "es" ? "es" : "en");
+openFromHash(null, true);
+window.addEventListener("load", () => openFromHash(null, true));
 </script>
 </body>
 </html>
