@@ -204,9 +204,6 @@
   .btn{display:inline-block;background:transparent;color:var(--emerald);border:1px solid var(--emerald);font:500 .85rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:16px 32px;cursor:pointer;margin-top:24px}
   .btn:hover{background:var(--emerald);color:#0A0A0A}
   .member .btn{max-width:100%;white-space:normal;line-height:1.5;text-decoration:none}
-  .member .btn[hidden]{display:none}
-  .mem-msg{min-height:1.5em;margin:14px auto 0;color:var(--gold);font-size:.92rem}
-  .mem-msg:empty{min-height:0;margin:0}
   .member .mem-privacy{max-width:520px;margin:18px auto 0}
 
   footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:.82rem;color:var(--muted)}
@@ -437,11 +434,8 @@
         <div class="group-body">
       <p data-i18n="memBody"></p>
       <p class="fine" data-i18n="memNote"></p>
-      <!-- Waitlist: when WAITLIST_URL (in the script below) is set, the link opens the Google Form in a new tab.
-           Until then, the button shows a short "opens soon" message. -->
-      <a class="btn" id="mem-join-link" target="_blank" rel="noopener" data-i18n="memButton" hidden></a>
-      <button type="button" class="btn" id="mem-join-soon" aria-describedby="mem-msg" data-i18n="memButton"></button>
-      <p class="mem-msg" id="mem-msg" role="status"></p>
+      <!-- Waitlist: opens the Google Form in a new tab. -->
+      <a class="btn" id="mem-join-link" href="https://forms.gle/GHtfaDqLeNmHkbWs7" target="_blank" rel="noopener noreferrer" data-i18n="memButton"></a>
       <p class="fine mem-privacy" data-i18n="memPrivacy"></p>
         </div>
       </details>
@@ -554,8 +548,7 @@ const COPY = {
     memBody: "Membership is limited. Join the waitlist and we'll notify you when a place opens.",
     memNote: "No returns are promised. Research is for educational purposes only.",
     memButton: "Join the waitlist",
-    memSoonMsg: "The waitlist opens soon.",
-    memPrivacy: "The form asks only for your name and email, used only to notify you about membership; nothing else is sent. The form is hosted by Google Forms. You can ask to be removed at any time.",
+    memPrivacy: "The form asks for your name, email and a few short questions about your goals. Your answers are used only to notify you about membership and, if you agree, to send weekly educational updates. They are never sold or shared. The form is hosted by Google (Google Forms), not on this site. You can ask to be removed at any time.",
     footerDisclaimer: "Maximum Business Management provides education and general business services. Nothing on this site is legal, tax or investment advice, and no returns are promised.",
     contact: "Contact",
     services: [
@@ -669,8 +662,7 @@ const COPY = {
     memBody: "La membresía es limitada. Únete a la lista de espera y te avisaremos cuando haya un lugar disponible.",
     memNote: "No se prometen rendimientos. El análisis es solo con fines educativos.",
     memButton: "Unirse a la lista de espera",
-    memSoonMsg: "La lista de espera abrirá pronto.",
-    memPrivacy: "El formulario solo pide tu nombre y correo electrónico, que se usan únicamente para avisarte sobre la membresía; no se envía nada más. El formulario está alojado en Google Forms. Puedes pedir que te eliminemos en cualquier momento.",
+    memPrivacy: "El formulario pide tu nombre, correo electrónico y algunas preguntas breves sobre tus metas. Tus respuestas se usan únicamente para avisarte sobre la membresía y, si lo aceptas, para enviarte actualizaciones educativas semanales. Nunca se venden ni se comparten. El formulario está alojado por Google (Google Forms), no en este sitio. Puedes pedir que te eliminemos en cualquier momento.",
     footerDisclaimer: "Maximum Business Management ofrece educación y servicios empresariales generales. Nada en este sitio constituye asesoría legal, fiscal ni de inversión, y no se prometen rendimientos.",
     contact: "Contacto",
     services: [
@@ -727,8 +719,6 @@ function applyLang(next) {
   });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   if (typeof plRerender === "function") plRerender();
-  const memMsg = document.getElementById("mem-msg");
-  if (memMsg && memMsg.textContent) memMsg.textContent = COPY[lang].memSoonMsg;
   renderGuides();
   try { localStorage.setItem("mbm-lang", lang); } catch (e) {}
 }
@@ -931,23 +921,6 @@ document.getElementById("pl-example").addEventListener("click", () => {
   plIsExample = !!plState;
   document.getElementById("pl-badge").hidden = !plIsExample;
 });
-
-/* Membership waitlist.
-   TODO: paste the Google Form link between the quotes, e.g. "https://forms.gle/..." (the share link Google Forms gives you).
-   While it is empty, the button shows "The waitlist opens soon" instead of linking anywhere. */
-const WAITLIST_URL = "";
-(function () {
-  const link = document.getElementById("mem-join-link");
-  const soon = document.getElementById("mem-join-soon");
-  if (/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(WAITLIST_URL)) {
-    link.href = WAITLIST_URL;
-    link.hidden = false;
-    soon.remove();
-    document.getElementById("mem-msg").remove();
-  } else {
-    soon.addEventListener("click", () => { document.getElementById("mem-msg").textContent = COPY[lang].memSoonMsg; });
-  }
-})();
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 
