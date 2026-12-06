@@ -187,9 +187,11 @@
   .member p{max-width:560px;margin:0 auto 12px}
   .btn{display:inline-block;background:transparent;color:var(--emerald);border:1px solid var(--emerald);font:500 .85rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:16px 32px;cursor:pointer;margin-top:24px}
   .btn:hover{background:var(--emerald);color:#0A0A0A}
-  /* "Membership Opening Soon": visibly unavailable, no hover, not clickable. Text #B8BCC2 on #0A0A0A is about 10:1. */
-  .btn-soon,.btn-soon:hover,.btn-soon:focus{background:transparent;color:var(--silver);border-color:rgba(201,162,75,.45);cursor:default}
-  .btn-soon{opacity:1;letter-spacing:.2em;max-width:100%;white-space:normal;line-height:1.5}
+  .member .btn{max-width:100%;white-space:normal;line-height:1.5;text-decoration:none}
+  .member .btn[hidden]{display:none}
+  .mem-msg{min-height:1.5em;margin:14px auto 0;color:var(--gold);font-size:.92rem}
+  .mem-msg:empty{min-height:0;margin:0}
+  .member .mem-privacy{max-width:520px;margin:18px auto 0}
 
   footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:.82rem;color:var(--muted)}
   footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -419,7 +421,12 @@
         <div class="group-body">
       <p data-i18n="memBody"></p>
       <p class="fine" data-i18n="memNote"></p>
-      <button type="button" class="btn btn-soon" id="mem-soon" aria-disabled="true" data-i18n="memButton"></button>
+      <!-- Waitlist: when WAITLIST_URL (in the script below) is set, the link opens the Google Form in a new tab.
+           Until then, the button shows a short "opens soon" message. -->
+      <a class="btn" id="mem-join-link" target="_blank" rel="noopener" data-i18n="memButton" hidden></a>
+      <button type="button" class="btn" id="mem-join-soon" aria-describedby="mem-msg" data-i18n="memButton"></button>
+      <p class="mem-msg" id="mem-msg" role="status"></p>
+      <p class="fine mem-privacy" data-i18n="memPrivacy"></p>
         </div>
       </details>
     </div>
@@ -528,9 +535,11 @@ const COPY = {
     aboutP2: "The work centers on financial analysis, modeling and financial statements, grounded in an understanding of markets, business entities and tax considerations.",
     memEyebrow: "Membership",
     memTitle: "Become a Member",
-    memBody: "Full access to the Research Desk and the time it saves you.",
+    memBody: "Membership is limited. Join the waitlist and we'll notify you when a place opens.",
     memNote: "No returns are promised. Research is for educational purposes only.",
-    memButton: "Membership Opening Soon",
+    memButton: "Join the waitlist",
+    memSoonMsg: "The waitlist opens soon.",
+    memPrivacy: "The form asks only for your name and email, used only to notify you about membership; nothing else is sent. The form is hosted by Google Forms. You can ask to be removed at any time.",
     footerDisclaimer: "Maximum Business Management provides education and general business services. Nothing on this site is legal, tax or investment advice, and no returns are promised.",
     contact: "Contact",
     services: [
@@ -641,9 +650,11 @@ const COPY = {
     aboutP2: "Su trabajo se centra en el análisis financiero, la modelación y los estados financieros, con una base sólida en mercados, entidades empresariales y consideraciones fiscales.",
     memEyebrow: "Membresía",
     memTitle: "Hazte Miembro",
-    memBody: "Acceso completo a la Mesa de Análisis y el tiempo que te ahorra.",
+    memBody: "La membresía es limitada. Únete a la lista de espera y te avisaremos cuando haya un lugar disponible.",
     memNote: "No se prometen rendimientos. El análisis es solo con fines educativos.",
-    memButton: "Membresía próximamente",
+    memButton: "Unirse a la lista de espera",
+    memSoonMsg: "La lista de espera abrirá pronto.",
+    memPrivacy: "El formulario solo pide tu nombre y correo electrónico, que se usan únicamente para avisarte sobre la membresía; no se envía nada más. El formulario está alojado en Google Forms. Puedes pedir que te eliminemos en cualquier momento.",
     footerDisclaimer: "Maximum Business Management ofrece educación y servicios empresariales generales. Nada en este sitio constituye asesoría legal, fiscal ni de inversión, y no se prometen rendimientos.",
     contact: "Contacto",
     services: [
@@ -700,6 +711,8 @@ function applyLang(next) {
   });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   if (typeof plRerender === "function") plRerender();
+  const memMsg = document.getElementById("mem-msg");
+  if (memMsg && memMsg.textContent) memMsg.textContent = COPY[lang].memSoonMsg;
   renderGuides();
   try { localStorage.setItem("mbm-lang", lang); } catch (e) {}
 }
@@ -902,6 +915,23 @@ document.getElementById("pl-example").addEventListener("click", () => {
   plIsExample = !!plState;
   document.getElementById("pl-badge").hidden = !plIsExample;
 });
+
+/* Membership waitlist.
+   TODO: paste the Google Form link between the quotes, e.g. "https://forms.gle/..." (the share link Google Forms gives you).
+   While it is empty, the button shows "The waitlist opens soon" instead of linking anywhere. */
+const WAITLIST_URL = "";
+(function () {
+  const link = document.getElementById("mem-join-link");
+  const soon = document.getElementById("mem-join-soon");
+  if (/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(WAITLIST_URL)) {
+    link.href = WAITLIST_URL;
+    link.hidden = false;
+    soon.remove();
+    document.getElementById("mem-msg").remove();
+  } else {
+    soon.addEventListener("click", () => { document.getElementById("mem-msg").textContent = COPY[lang].memSoonMsg; });
+  }
+})();
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 
