@@ -142,16 +142,9 @@
   .member p{max-width:560px;margin:0 auto 12px}
   .btn{display:inline-block;background:transparent;color:var(--emerald);border:1px solid var(--emerald);font:500 .85rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:16px 32px;cursor:pointer;margin-top:24px}
   .btn:hover{background:var(--emerald);color:#0A0A0A}
-  .waitlist{max-width:420px;margin:28px auto 0;text-align:left}
-  .waitlist[hidden]{display:none}
-  .field{margin-bottom:16px}
-  .field label{display:block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin-bottom:8px}
-  .field input{width:100%;background:var(--bg);border:1px solid #2a2a2a;color:#EDEDED;font:1rem var(--sans);padding:12px 14px}
-  .field input:focus{border-color:var(--emerald);outline:none}
-  .waitlist .submit{width:100%;background:var(--emerald);color:#0A0A0A;border:0;font:600 .85rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:14px;cursor:pointer}
-  .waitlist .submit:hover{background:var(--emerald-hi)}
-  .waitlist .consent{font-size:.78rem;color:var(--muted);margin:12px 0 0}
-  .waitlist .msg{min-height:1.6em;margin:12px 0 0;color:var(--silver);font-size:.9rem}
+  /* "Membership Opening Soon": visibly unavailable, no hover, not clickable. Text #B8BCC2 on #0A0A0A is about 10:1. */
+  .btn-soon,.btn-soon:hover,.btn-soon:focus{background:transparent;color:var(--silver);border-color:rgba(201,162,75,.45);cursor:default}
+  .btn-soon{opacity:1;letter-spacing:.2em;max-width:100%;white-space:normal;line-height:1.5}
 
   footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:.82rem;color:var(--muted)}
   footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
@@ -293,20 +286,7 @@
         <div class="group-body">
       <p data-i18n="memBody"></p>
       <p class="fine" data-i18n="memNote"></p>
-      <button type="button" class="btn" id="mem-open" aria-expanded="false" aria-controls="waitlist" data-i18n="memButton"></button>
-      <form class="waitlist" id="waitlist" hidden novalidate>
-        <div class="field">
-          <label for="wl-name" data-i18n="nameLabel"></label>
-          <input id="wl-name" name="name" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="wl-email" data-i18n="emailLabel"></label>
-          <input id="wl-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <button type="submit" class="submit" data-i18n="memSubmit"></button>
-        <p class="consent" data-i18n="memConsent"></p>
-        <p class="msg" id="wl-msg" role="status"></p>
-      </form>
+      <button type="button" class="btn btn-soon" id="mem-soon" aria-disabled="true" data-i18n="memButton"></button>
         </div>
       </details>
     </div>
@@ -367,17 +347,9 @@ const COPY = {
     aboutP2: "The work centers on financial analysis, modeling and financial statements, grounded in an understanding of markets, business entities and tax considerations.",
     memEyebrow: "Membership",
     memTitle: "Become a Member",
-    memBody: "$5 a month for full access to the Research Desk and the time it saves you. Join the waitlist to hear first when membership opens.",
+    memBody: "Full access to the Research Desk and the time it saves you.",
     memNote: "No returns are promised. Research is for educational purposes only.",
-    memButton: "Join the waitlist",
-    nameLabel: "Name",
-    emailLabel: "Email",
-    memSubmit: "Add me to the list",
-    memConsent: "We will only email you about membership. Unsubscribe anytime.",
-    memInvalid: "Please enter a valid email address.",
-    memThanks: "Thank you. You're on the list.",
-    memMailto: "Your email app will open with the request ready to send.",
-    memMailSubject: "MBM membership waitlist",
+    memButton: "Membership Opening Soon",
     footerDisclaimer: "Maximum Business Management provides education and general business services. Nothing on this site is legal, tax or investment advice, and no returns are promised.",
     contact: "Contact",
     services: [
@@ -441,17 +413,9 @@ const COPY = {
     aboutP2: "Su trabajo se centra en el análisis financiero, la modelación y los estados financieros, con una base sólida en mercados, entidades empresariales y consideraciones fiscales.",
     memEyebrow: "Membresía",
     memTitle: "Hazte Miembro",
-    memBody: "$5 al mes por acceso completo a la Mesa de Análisis y el tiempo que te ahorra. Únete a la lista de espera para enterarte primero cuando abra la membresía.",
+    memBody: "Acceso completo a la Mesa de Análisis y el tiempo que te ahorra.",
     memNote: "No se prometen rendimientos. El análisis es solo con fines educativos.",
-    memButton: "Unirme a la lista de espera",
-    nameLabel: "Nombre",
-    emailLabel: "Correo electrónico",
-    memSubmit: "Agregarme a la lista",
-    memConsent: "Solo te escribiremos sobre la membresía. Puedes darte de baja cuando quieras.",
-    memInvalid: "Ingresa un correo electrónico válido.",
-    memThanks: "Gracias. Ya estás en la lista.",
-    memMailto: "Se abrirá tu aplicación de correo con la solicitud lista para enviar.",
-    memMailSubject: "Lista de espera de membresía MBM",
+    memButton: "Membresía próximamente",
     footerDisclaimer: "Maximum Business Management ofrece educación y servicios empresariales generales. Nada en este sitio constituye asesoría legal, fiscal ni de inversión, y no se prometen rendimientos.",
     contact: "Contacto",
     services: [
@@ -509,7 +473,6 @@ function applyLang(next) {
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   const status = document.getElementById("desk-status");
   if (status.dataset.ticker !== undefined) renderDeskStatus(status.dataset.ticker);
-  if (typeof renderWlMsg === "function") renderWlMsg();
   renderGuides();
   try { localStorage.setItem("mbm-lang", lang); } catch (e) {}
 }
@@ -551,54 +514,6 @@ document.getElementById("desk-form").addEventListener("submit", e => {
   e.preventDefault();
   const t = document.getElementById("ticker").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, "");
   renderDeskStatus(t);
-});
-
-/* Membership waitlist.
-   To collect sign-ups in a Google Sheet for free: create a Google Form with Name and Email
-   questions, then fill in its formResponse URL and the two entry IDs below.
-   Until then, the form opens the visitor's email app addressed to MBM. */
-const WAITLIST = {
-  formAction: "",   // e.g. "https://docs.google.com/forms/d/e/FORM_ID/formResponse"
-  nameEntry: "",    // e.g. "entry.123456789"
-  emailEntry: "",   // e.g. "entry.987654321"
-  fallbackEmail: "mbmcfoservices@gmail.com"
-};
-const memOpen = document.getElementById("mem-open");
-const wlForm = document.getElementById("waitlist");
-const wlMsg = document.getElementById("wl-msg");
-let wlState = "";
-
-memOpen.addEventListener("click", () => {
-  const show = wlForm.hidden;
-  wlForm.hidden = !show;
-  memOpen.setAttribute("aria-expanded", String(show));
-  if (show) document.getElementById("wl-name").focus();
-});
-
-function renderWlMsg() {
-  const map = { invalid: "memInvalid", thanks: "memThanks", mailto: "memMailto" };
-  wlMsg.textContent = wlState ? COPY[lang][map[wlState]] : "";
-}
-
-wlForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const name = document.getElementById("wl-name").value.trim();
-  const email = document.getElementById("wl-email").value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { wlState = "invalid"; renderWlMsg(); return; }
-  if (WAITLIST.formAction) {
-    const body = new FormData();
-    body.append(WAITLIST.nameEntry, name);
-    body.append(WAITLIST.emailEntry, email);
-    try { await fetch(WAITLIST.formAction, { method: "POST", mode: "no-cors", body }); } catch (err) {}
-    wlForm.reset();
-    wlState = "thanks";
-  } else {
-    const c = COPY[lang];
-    const bodyText = `${c.nameLabel}: ${name}\n${c.emailLabel}: ${email}`;
-    location.href = `mailto:${WAITLIST.fallbackEmail}?subject=${encodeURIComponent(c.memMailSubject)}&body=${encodeURIComponent(bodyText)}`;
-    wlState = "mailto";
-  }
-  renderWlMsg();
 });
 
 /* Deep links: #resources, #about, #membership (and #what) open their dropdown and scroll to it. */
