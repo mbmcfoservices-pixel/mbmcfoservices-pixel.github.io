@@ -69,10 +69,17 @@
   .ticker-row input:focus{border-color:var(--emerald);outline:none}
   .ticker-row button{background:var(--emerald);color:#0A0A0A;border:0;font:600 .9rem var(--sans);letter-spacing:.12em;padding:0 22px;cursor:pointer}
   .ticker-row button:hover{background:var(--emerald-hi)}
-  .desk-output{border:1px solid var(--line);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;background:var(--surface)}
-  .desk-output h3{font-size:1.7rem}
-  .desk-output p{color:var(--muted);max-width:400px;margin:12px 0 0}
-  .desk-output .status{color:var(--silver);margin-top:18px;min-height:1.6em}
+  .desk-hint{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+  .desk-input .status{color:var(--silver);font-size:.9rem;margin:10px 0 0;min-height:1.5em}
+  .desk-output{position:relative;border:1px solid var(--line);background:var(--bg);height:520px;overflow:hidden}
+  @media (max-width:767px){.desk-output{height:440px}}
+  .desk-output iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  .chart-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:.95rem}
+  .chart-fallback p{max-width:360px;margin:0}
+  .desk-output.ready .chart-fallback{display:none}
+  .desk-output:not(.ready) iframe{visibility:hidden}
+  #desk .fine a{color:var(--emerald)}
+  #desk .fine + .fine{margin-top:6px}
   .fine{font-size:.78rem;color:var(--muted);margin-top:18px}
 
   /* What MBM Does */
@@ -199,17 +206,22 @@
         <form class="desk-input" id="desk-form" novalidate>
           <label for="ticker" data-i18n="tickerLabel"></label>
           <div class="ticker-row">
-            <input id="ticker" name="ticker" autocomplete="off" spellcheck="false" maxlength="10" data-i18n-attr="placeholder:tickerPlaceholder">
+            <input id="ticker" name="ticker" autocomplete="off" spellcheck="false" maxlength="20" data-i18n-attr="placeholder:tickerPlaceholder">
             <button type="submit">OK</button>
           </div>
+          <p class="desk-hint" data-i18n="deskHint"></p>
+          <p class="status" id="desk-status" role="status"></p>
         </form>
-        <div class="desk-output" aria-live="polite">
-          <h3 data-i18n="deskSoonTitle"></h3>
-          <p data-i18n="deskSoonBody"></p>
-          <p class="status" id="desk-status"></p>
+        <div class="desk-output" id="desk-output">
+          <!-- TradingView Advanced Chart, loaded when this section scrolls into view.
+               TradingView's own logo and link inside the chart must stay (TradingView Terms, Section 4). -->
+          <div class="chart-fallback" id="chart-fallback">
+            <p id="chart-msg" data-i18n="deskChartLoading"></p>
+          </div>
         </div>
       </div>
       <p class="fine" data-i18n="deskDisclaimer"></p>
+      <p class="fine"><span data-i18n="deskPrivacy"></span> <a href="https://www.tradingview.com/privacy-policy/" target="_blank" rel="noopener" data-i18n="deskPrivacyLink"></a></p>
     </div>
   </section>
 
@@ -318,11 +330,15 @@ const COPY = {
     deskTitle: "Research Desk",
     tickerLabel: "Ticker symbol",
     tickerPlaceholder: "e.g. AAPL",
-    deskSoonTitle: "Research Desk opening soon",
-    deskSoonBody: "The one-click research tool is on its way.",
-    deskPending: t => `The desk isn't open yet. Check back soon to research ${t}.`,
+    deskHint: "Type a symbol such as SPY, AAPL or QQQ, then OK.",
+    deskShowing: t => `Showing ${t}.`,
     deskEmpty: "Enter a ticker symbol first.",
-    deskDisclaimer: "Educational purposes only. Not financial advice.",
+    deskChartLoading: "Loading chart…",
+    deskChartFailed: "The chart couldn't load right now. Please try again later.",
+    deskChartTitle: "TradingView price chart",
+    deskDisclaimer: "Chart provided by TradingView. Data may be delayed. Educational purposes only. Not financial advice.",
+    deskPrivacy: "The chart loads from TradingView's servers when you reach it. TradingView receives your IP address, this page's address and the symbol shown, to deliver the chart. Per TradingView, the chart sets no cookies.",
+    deskPrivacyLink: "TradingView Privacy Policy",
     whatTitle: "What MBM Does",
     whatIntro: "Maximum Business Management means helping a business get the most from what it already has: its numbers, its online presence, its capital and its structure.",
     learnMore: "Learn more",
@@ -384,11 +400,15 @@ const COPY = {
     deskTitle: "Mesa de Análisis",
     tickerLabel: "Símbolo bursátil",
     tickerPlaceholder: "p. ej. AAPL",
-    deskSoonTitle: "La Mesa de Análisis abre pronto",
-    deskSoonBody: "La herramienta de análisis con un clic está en camino.",
-    deskPending: t => `La mesa aún no está abierta. Vuelve pronto para analizar ${t}.`,
+    deskHint: "Escribe un símbolo como SPY, AAPL o QQQ y pulsa OK.",
+    deskShowing: t => `Mostrando ${t}.`,
     deskEmpty: "Primero ingresa un símbolo bursátil.",
-    deskDisclaimer: "Solo con fines educativos. No constituye asesoría financiera.",
+    deskChartLoading: "Cargando gráfico…",
+    deskChartFailed: "El gráfico no pudo cargarse en este momento. Inténtalo más tarde.",
+    deskChartTitle: "Gráfico de precios de TradingView",
+    deskDisclaimer: "Gráfico proporcionado por TradingView. Los datos pueden tener retraso. Solo con fines educativos. No constituye asesoría financiera.",
+    deskPrivacy: "El gráfico se carga desde los servidores de TradingView cuando llegas a él. TradingView recibe tu dirección IP, la dirección de esta página y el símbolo mostrado, para entregar el gráfico. Según TradingView, el gráfico no instala cookies.",
+    deskPrivacyLink: "Política de Privacidad de TradingView",
     whatTitle: "Lo que hace MBM",
     whatIntro: "Maximum Business Management significa ayudar a un negocio a sacar el máximo provecho de lo que ya tiene: sus números, su presencia en línea, su capital y su estructura.",
     learnMore: "Conocer más",
@@ -473,6 +493,7 @@ function applyLang(next) {
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   const status = document.getElementById("desk-status");
   if (status.dataset.ticker !== undefined) renderDeskStatus(status.dataset.ticker);
+  if (typeof chartLangChanged === "function" && typeof deskChart !== "undefined") chartLangChanged();
   renderGuides();
   try { localStorage.setItem("mbm-lang", lang); } catch (e) {}
 }
@@ -505,15 +526,95 @@ function renderGuides() {
 function renderDeskStatus(t) {
   const status = document.getElementById("desk-status");
   status.dataset.ticker = t;
-  status.textContent = t ? COPY[lang].deskPending(t) : COPY[lang].deskEmpty;
+  status.textContent = t ? COPY[lang].deskShowing(t) : COPY[lang].deskEmpty;
 }
+
+/* Research Desk chart: TradingView's free Advanced Chart (web component).
+   It runs inside a small frame of our own so the EN | ES switch can change the chart's
+   language: TradingView sets the language in its script address, and a page can
+   register the widget only once. The symbol changes live, without reloading.
+   TradingView's logo and link inside the chart must stay (TradingView Terms, Section 4). */
+var deskChart = { built: false, ready: false, frame: null, symbol: "SPY", lang: null, timer: null };
+const TV_STUDIES = [20, 40, 100].map(n => ({ id: "MASimple@tv-basicstudies", inputs: { length: n } }));
+const chartAttr = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function setChartMsg(key) {
+  const msg = document.getElementById("chart-msg");
+  msg.dataset.i18n = key;
+  msg.textContent = COPY[lang][key];
+}
+
+function deskChartFailed() {
+  if (deskChart.ready) return;
+  clearTimeout(deskChart.timer);
+  document.getElementById("desk-output").classList.remove("ready");
+  setChartMsg("deskChartFailed");
+}
+
+function buildChart() {
+  const out = document.getElementById("desk-output");
+  const loc = lang === "es" ? "es" : "en";
+  deskChart.lang = loc;
+  deskChart.ready = false;
+  out.classList.remove("ready");
+  setChartMsg("deskChartLoading");
+  clearTimeout(deskChart.timer);
+  if (deskChart.frame) deskChart.frame.remove();
+
+  const f = document.createElement("iframe");
+  f.title = COPY[lang].deskChartTitle;
+  f.srcdoc = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8">
+<style>html,body{margin:0;height:100%;background:#0A0A0A}
+tv-advanced-chart{display:block;width:100%;height:100%;--tv-widget-background-color:#0A0A0A;--tv-widget-accent-color:#2E9E62;--tv-widget-text-color:#D4D7DB;--tv-widget-font-family:Inter,system-ui,sans-serif}</style>
+<script type="module" src="https://widgets.tradingview-widget.com/w/${loc}/tv-advanced-chart.js" onerror="parent.deskChartFailed()"><\/script>
+</head><body><tv-advanced-chart theme="dark" symbol="${chartAttr(deskChart.symbol)}" interval="1D" timezone="America/New_York" chart-type="candles" allow-symbol-change studies="${chartAttr(JSON.stringify(TV_STUDIES))}"></tv-advanced-chart></body></html>`;
+  f.addEventListener("load", () => {
+    try {
+      f.contentWindow.customElements.whenDefined("tv-advanced-chart").then(() => {
+        if (deskChart.frame !== f) return;
+        clearTimeout(deskChart.timer);
+        deskChart.ready = true;
+        out.classList.add("ready");
+      });
+    } catch (e) { deskChartFailed(); }
+  });
+  deskChart.timer = setTimeout(deskChartFailed, 15000);
+  out.append(f);
+  deskChart.frame = f;
+  deskChart.built = true;
+}
+
+function setChartSymbol(sym) {
+  deskChart.symbol = sym;
+  if (!deskChart.built || !deskChart.ready) { buildChart(); return; }
+  try {
+    deskChart.frame.contentDocument.querySelector("tv-advanced-chart").setAttribute("symbol", sym);
+  } catch (e) { buildChart(); }
+}
+
+/* Called from applyLang: rebuild in the new language only if the chart is already showing. */
+function chartLangChanged() {
+  if (deskChart.frame) deskChart.frame.title = COPY[lang].deskChartTitle;
+  if (deskChart.built && deskChart.lang !== (lang === "es" ? "es" : "en")) buildChart();
+}
+
+/* Lazy load: build the chart when the Research Desk comes near the screen. */
+(function () {
+  const out = document.getElementById("desk-output");
+  if (!("IntersectionObserver" in window)) { window.addEventListener("load", () => { if (!deskChart.built) buildChart(); }); return; }
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); if (!deskChart.built) buildChart(); }
+  }, { rootMargin: "300px 0px" });
+  io.observe(out);
+})();
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
 
 document.getElementById("desk-form").addEventListener("submit", e => {
   e.preventDefault();
-  const t = document.getElementById("ticker").value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, "");
+  const t = document.getElementById("ticker").value.trim().toUpperCase().replace(/[^A-Z0-9.:_!\-]/g, "");
   renderDeskStatus(t);
+  if (t) setChartSymbol(t);
 });
 
 /* Deep links: #resources, #about, #membership (and #what) open their dropdown and scroll to it. */
