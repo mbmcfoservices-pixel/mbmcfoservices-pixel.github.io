@@ -58,28 +58,66 @@
   section{padding:80px 0;border-top:1px solid var(--line)}
   .section-head h2,.member h2{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15}
 
-  /* Research Desk */
+  /* Wealth Planner (savings growth calculator; runs only in the browser) */
   .desk{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:36px}
-  @media (min-width:768px){.desk{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-  .desk-input{display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);padding:32px 24px;background:var(--surface)}
-  .desk-input label{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);margin-bottom:10px}
-  .ticker-row{display:flex;gap:8px}
-  .ticker-row input{flex:1;min-width:0;background:var(--bg);border:1px solid #2a2a2a;color:#EDEDED;font:500 1.05rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:12px 14px}
-  .ticker-row input::placeholder{color:#555;text-transform:none;letter-spacing:.02em}
-  .ticker-row input:focus{border-color:var(--emerald);outline:none}
-  .ticker-row button{background:var(--emerald);color:#0A0A0A;border:0;font:600 .9rem var(--sans);letter-spacing:.12em;padding:0 22px;cursor:pointer}
-  .ticker-row button:hover{background:var(--emerald-hi)}
-  .desk-hint{font-size:.8rem;color:var(--muted);margin:12px 0 0}
-  .desk-input .status{color:var(--silver);font-size:.9rem;margin:10px 0 0;min-height:1.5em}
-  .desk-output{position:relative;border:1px solid var(--line);background:var(--bg);height:520px;overflow:hidden}
-  @media (max-width:767px){.desk-output{height:440px}}
-  .desk-output iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
-  .chart-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:.95rem}
-  .chart-fallback p{max-width:360px;margin:0}
-  .desk-output.ready .chart-fallback{display:none}
-  .desk-output:not(.ready) iframe{visibility:hidden}
-  #desk .fine a{color:var(--emerald)}
-  #desk .fine + .fine{margin-top:6px}
+  @media (min-width:900px){.desk{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+  .desk-input{display:flex;flex-direction:column;border:1px solid var(--line);padding:32px 24px;background:var(--surface)}
+  .pl-form{gap:20px}
+  .pl-field{margin:0;padding:0;border:0;min-width:0}
+  .pl-field > label,.pl-field > legend{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin:0 0 8px;padding:0}
+  .pl-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+  .pl-row.tight{gap:8px;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .pl-box{display:flex;align-items:center;background:var(--bg);border:1px solid #2a2a2a}
+  .pl-box:focus-within{border-color:var(--emerald)}
+  .pl-box input,.pl-box select{flex:1;min-width:0;width:100%;background:transparent;border:0;color:#EDEDED;font:500 1rem var(--sans);padding:12px;outline:none}
+  .pl-box select{cursor:pointer;color-scheme:dark}
+  .pl-box select option{background:#111;color:#EDEDED}
+  .pl-box input::placeholder{color:#5f6368}
+  .pl-affix{color:var(--muted);padding:0 0 0 12px;font-size:.95rem}
+  .pl-box input + .pl-affix{padding:0 12px 0 0}
+  .pl-box[aria-invalid="true"],.pl-box.invalid{border-color:#E08A8A}
+  .pl-hint{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+  .pl-warn{font-size:.8rem;color:var(--gold);margin:6px 0 0}
+  .pl-err{font-size:.8rem;color:#F0A8A8;margin:6px 0 0}
+  .pl-err:empty{display:none}
+  .pl-radios{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--text);font-size:.95rem}
+  .pl-radios label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .pl-radios input{accent-color:var(--emerald);width:16px;height:16px}
+  .pl-more summary{cursor:pointer;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .pl-more[open] summary{margin-bottom:16px}
+  .pl-more .pl-field + .pl-field{margin-top:16px}
+  .pl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+  .pl-calc{background:var(--emerald);color:#0A0A0A;border:1px solid var(--emerald);font:600 .85rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;cursor:pointer}
+  .pl-calc:hover{background:var(--emerald-hi);border-color:var(--emerald-hi)}
+  .pl-example{background:transparent;color:var(--silver);border:1px solid rgba(201,162,75,.5);font:500 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;cursor:pointer}
+  .pl-example:hover{color:var(--gold);border-color:var(--gold)}
+  .pl-results{border:1px solid var(--line);background:var(--bg);padding:32px 28px;min-width:0}
+  .pl-empty{color:var(--muted);margin:0}
+  .pl-badge{display:inline-block;font-size:.75rem;color:var(--gold);border:1px solid rgba(201,162,75,.5);padding:6px 10px;margin:0 0 20px}
+  .pl-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);margin:0}
+  .pl-big{font-family:var(--serif);font-weight:500;color:var(--emerald);font-size:clamp(2.4rem,7vw,3.4rem);line-height:1.1;margin:6px 0 0;font-variant-numeric:lining-nums tabular-nums}
+  .pl-sub{color:var(--silver);margin:6px 0 0;font-size:.95rem}
+  .pl-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+  .pl-stats dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .pl-stats dd{margin:4px 0 0;color:#EDEDED;font-size:1.1rem;font-variant-numeric:tabular-nums}
+  .pl-stats dd.muted{color:var(--muted);font-size:.9rem}
+  @media (max-width:520px){.pl-stats{grid-template-columns:minmax(0,1fr)}}
+  .pl-chart{margin:28px 0 0}
+  .pl-chart figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--muted);margin-bottom:10px}
+  .pl-chart-title{letter-spacing:.12em;text-transform:uppercase;color:var(--silver)}
+  .pl-legend{display:inline-flex;align-items:center;gap:6px}
+  .pl-legend .sw{display:inline-block;width:10px;height:10px;margin-left:10px}
+  .pl-legend .sw.c{background:#6E7379}
+  .pl-legend .sw.r{background:var(--emerald)}
+  #pl-svg{display:block;width:100%;height:240px}
+  .pl-table-wrap{margin-top:24px}
+  .pl-table-wrap summary{cursor:pointer;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .pl-scroll{max-height:340px;overflow:auto;margin-top:12px;border:1px solid var(--line)}
+  #pl-table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+  #pl-table th,#pl-table td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  #pl-table th:first-child,#pl-table td:first-child{text-align:left}
+  #pl-table thead th{position:sticky;top:0;background:#111;color:var(--silver);font-weight:500}
+  .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .fine{font-size:.78rem;color:var(--muted);margin-top:18px}
 
   /* What MBM Does */
@@ -173,7 +211,7 @@
     </a>
     <nav aria-label="Primary" data-i18n-attr="aria-label:navLabel">
       <ul>
-        <li><a href="#desk" data-i18n="navDesk"></a></li>
+        <li><a href="#planner" data-i18n="navPlanner"></a></li>
         <li><a href="#what" data-i18n="navWhat"></a></li>
         <li><a href="#resources" data-i18n="navRes"></a></li>
       </ul>
@@ -196,32 +234,115 @@
     </div>
   </div>
 
-  <section id="desk" aria-labelledby="desk-title">
+  <section id="planner" aria-labelledby="planner-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow" data-i18n="deskEyebrow"></p>
-        <h2 id="desk-title" data-i18n="deskTitle"></h2>
+        <p class="eyebrow" data-i18n="plEyebrow"></p>
+        <h2 id="planner-title" data-i18n="plTitle"></h2>
+        <hr class="rule">
+        <p class="intro" data-i18n="plIntro"></p>
       </div>
       <div class="desk">
-        <form class="desk-input" id="desk-form" novalidate>
-          <label for="ticker" data-i18n="tickerLabel"></label>
-          <div class="ticker-row">
-            <input id="ticker" name="ticker" autocomplete="off" spellcheck="false" maxlength="20" data-i18n-attr="placeholder:tickerPlaceholder">
-            <button type="submit">OK</button>
+        <form class="desk-input pl-form" id="pl-form" novalidate>
+          <div class="pl-field">
+            <label for="pl-start" data-i18n="plStart"></label>
+            <div class="pl-box"><span class="pl-affix" aria-hidden="true">$</span><input id="pl-start" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="pl-start-err"></div>
+            <p class="pl-err" id="pl-start-err"></p>
           </div>
-          <p class="desk-hint" data-i18n="deskHint"></p>
-          <p class="status" id="desk-status" role="status"></p>
+          <div class="pl-field">
+            <label for="pl-monthly" data-i18n="plMonthly"></label>
+            <div class="pl-box"><span class="pl-affix" aria-hidden="true">$</span><input id="pl-monthly" inputmode="decimal" autocomplete="off" aria-describedby="pl-monthly-err"></div>
+            <p class="pl-err" id="pl-monthly-err"></p>
+          </div>
+          <div class="pl-field">
+            <label for="pl-rate" data-i18n="plRate"></label>
+            <div class="pl-box"><input id="pl-rate" inputmode="decimal" autocomplete="off" aria-describedby="pl-rate-hint pl-rate-warn pl-rate-err"><span class="pl-affix" aria-hidden="true">%</span></div>
+            <p class="pl-hint" id="pl-rate-hint" data-i18n="plRateHint"></p>
+            <p class="pl-warn" id="pl-rate-warn" data-i18n="plRateWarn" hidden></p>
+            <p class="pl-err" id="pl-rate-err"></p>
+          </div>
+          <div class="pl-row">
+            <div class="pl-field">
+              <label for="pl-comp" data-i18n="plCompounding"></label>
+              <div class="pl-box"><select id="pl-comp">
+                <option value="monthly" data-i18n="plMonthlyOpt"></option>
+                <option value="quarterly" data-i18n="plQuarterlyOpt"></option>
+                <option value="semiannually" data-i18n="plSemiOpt"></option>
+                <option value="annually" data-i18n="plAnnualOpt"></option>
+              </select></div>
+            </div>
+            <div class="pl-field">
+              <label for="pl-years" data-i18n="plYears"></label>
+              <div class="pl-box"><input id="pl-years" inputmode="numeric" autocomplete="off" aria-describedby="pl-years-err"></div>
+              <p class="pl-err" id="pl-years-err"></p>
+            </div>
+          </div>
+          <fieldset class="pl-field">
+            <legend data-i18n="plTiming"></legend>
+            <div class="pl-radios">
+              <label><input type="radio" name="pl-timing" value="end" checked> <span data-i18n="plEnd"></span></label>
+              <label><input type="radio" name="pl-timing" value="start"> <span data-i18n="plStartOfMonth"></span></label>
+            </div>
+          </fieldset>
+          <div class="pl-field">
+            <label for="pl-income" data-i18n="plIncome"></label>
+            <div class="pl-row tight">
+              <div class="pl-box"><span class="pl-affix" aria-hidden="true">$</span><input id="pl-income" inputmode="decimal" autocomplete="off" aria-describedby="pl-income-err"></div>
+              <div class="pl-box"><select id="pl-income-period" data-i18n-attr="aria-label:plIncomePeriod">
+                <option value="month" data-i18n="plPerMonth"></option>
+                <option value="year" data-i18n="plPerYear"></option>
+              </select></div>
+            </div>
+            <p class="pl-err" id="pl-income-err"></p>
+          </div>
+          <details class="pl-more">
+            <summary data-i18n="plMore"></summary>
+            <div class="pl-field">
+              <label for="pl-increase" data-i18n="plIncrease"></label>
+              <div class="pl-box"><input id="pl-increase" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="pl-increase-err"><span class="pl-affix" aria-hidden="true">%</span></div>
+              <p class="pl-err" id="pl-increase-err"></p>
+            </div>
+            <div class="pl-field">
+              <label for="pl-inflation" data-i18n="plInflation"></label>
+              <div class="pl-box"><input id="pl-inflation" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="pl-inflation-err"><span class="pl-affix" aria-hidden="true">%</span></div>
+              <p class="pl-err" id="pl-inflation-err"></p>
+            </div>
+          </details>
+          <div class="pl-actions">
+            <button type="submit" class="pl-calc" data-i18n="plCalc"></button>
+            <button type="button" class="pl-example" id="pl-example" data-i18n="plExample"></button>
+          </div>
         </form>
-        <div class="desk-output" id="desk-output">
-          <!-- TradingView Advanced Chart, loaded when this section scrolls into view.
-               TradingView's own logo and link inside the chart must stay (TradingView Terms, Section 4). -->
-          <div class="chart-fallback" id="chart-fallback">
-            <p id="chart-msg" data-i18n="deskChartLoading"></p>
+        <div class="pl-results" id="pl-results">
+          <p class="pl-empty" id="pl-empty" data-i18n="plEmpty"></p>
+          <div id="pl-out" hidden>
+            <p class="pl-badge" id="pl-badge" data-i18n="plExampleBadge" hidden></p>
+            <p class="pl-label" id="pl-final-label"></p>
+            <p class="pl-big" id="pl-final"></p>
+            <p class="pl-sub" id="pl-real" hidden></p>
+            <dl class="pl-stats">
+              <div><dt data-i18n="plContributed"></dt><dd id="pl-contributed"></dd></div>
+              <div><dt data-i18n="plInterest"></dt><dd id="pl-interest"></dd></div>
+              <div><dt data-i18n="plContribPct"></dt><dd id="pl-contrib-pct"></dd></div>
+              <div><dt data-i18n="plBalancePct"></dt><dd id="pl-balance-pct"></dd></div>
+            </dl>
+            <figure class="pl-chart">
+              <figcaption>
+                <span class="pl-chart-title" data-i18n="plChartTitle"></span>
+                <span class="pl-legend"><i class="sw c"></i><span data-i18n="plLegendContrib"></span><i class="sw r"></i><span data-i18n="plLegendInterest"></span></span>
+              </figcaption>
+              <svg id="pl-svg" viewBox="0 0 600 240" role="img" aria-labelledby="pl-svg-desc"><desc id="pl-svg-desc"></desc></svg>
+            </figure>
+            <details class="pl-table-wrap">
+              <summary data-i18n="plTableShow"></summary>
+              <div class="pl-scroll"><table id="pl-table"></table></div>
+            </details>
           </div>
+          <p class="visually-hidden" id="pl-live" aria-live="polite"></p>
         </div>
       </div>
-      <p class="fine" data-i18n="deskDisclaimer"></p>
-      <p class="fine"><span data-i18n="deskPrivacy"></span> <a href="https://www.tradingview.com/privacy-policy/" target="_blank" rel="noopener" data-i18n="deskPrivacyLink"></a></p>
+      <p class="fine" data-i18n="plDisclaimer"></p>
+      <p class="fine" data-i18n="plPrivacy"></p>
     </div>
   </section>
 
@@ -316,29 +437,73 @@
 </footer>
 
 <script src="resources/guides.js"></script>
+<script src="assets/js/planner-math.js"></script>
 <script>
 /* All page copy, keyed by language. Spanish is hand-written; review before launch. */
 const COPY = {
   en: {
     navLabel: "Primary",
     langLabel: "Language",
-    navDesk: "Research Desk",
+    navPlanner: "Wealth Planner",
     navWhat: "What We Do",
     slogan: "Fuel For Financial Freedom.",
     heroLine: "Capital strategy and market research for businesses and serious investors.",
-    deskEyebrow: "Free · One click",
-    deskTitle: "Research Desk",
-    tickerLabel: "Ticker symbol",
-    tickerPlaceholder: "e.g. AAPL",
-    deskHint: "Type a symbol such as SPY, AAPL or QQQ, then OK.",
-    deskShowing: t => `Showing ${t}.`,
-    deskEmpty: "Enter a ticker symbol first.",
-    deskChartLoading: "Loading chart…",
-    deskChartFailed: "The chart couldn't load right now. Please try again later.",
-    deskChartTitle: "TradingView price chart",
-    deskDisclaimer: "Chart provided by TradingView. Data may be delayed. Educational purposes only. Not financial advice.",
-    deskPrivacy: "The chart loads from TradingView's servers when you reach it. TradingView receives your IP address, this page's address and the symbol shown, to deliver the chart. Per TradingView, the chart sets no cookies.",
-    deskPrivacyLink: "TradingView Privacy Policy",
+    plEyebrow: "Private · Runs in your browser",
+    plTitle: "Wealth Planner",
+    plIntro: "See how steady saving could grow over time, and what it means next to your income.",
+    plStart: "Starting amount (optional)",
+    plMonthly: "Monthly contribution",
+    plRate: "Annual interest rate (%)",
+    plRateHint: "Hypothetical. Not a promise of returns.",
+    plRateWarn: "Rates above 12% a year are uncommon over long periods. Use with caution.",
+    plCompounding: "Compounding",
+    plMonthlyOpt: "Monthly",
+    plQuarterlyOpt: "Quarterly",
+    plSemiOpt: "Semiannually",
+    plAnnualOpt: "Annually",
+    plYears: "Years (1 to 60)",
+    plTiming: "Deposits made at the",
+    plEnd: "End of each month",
+    plStartOfMonth: "Start of each month",
+    plIncome: "Gross income (optional, for comparison)",
+    plIncomePeriod: "Income period",
+    plPerMonth: "per month",
+    plPerYear: "per year",
+    plMore: "More options",
+    plIncrease: "Yearly increase in contribution (%)",
+    plInflation: "Inflation (%), to show today's money",
+    plCalc: "Calculate",
+    plExample: "Try an example",
+    plExampleBadge: "Example values: $500 a month at a hypothetical 7% for 30 years. Replace them with your own.",
+    plEmpty: "Enter your numbers and select Calculate.",
+    plFinal: y => `Balance after ${y} ${y === 1 ? "year" : "years"}`,
+    plReal: (v, p) => `In today's money (at ${p} inflation): ${v}`,
+    plContributed: "Total contributed",
+    plInterest: "Interest earned",
+    plContribPct: "Monthly contribution vs. income",
+    plContribPctValue: p => `${p} of monthly income`,
+    plBalancePct: "Final balance vs. yearly income",
+    plTimes: (p, x) => `${p} · ${x}× your yearly income`,
+    plNoIncome: "Add your income to see this.",
+    plChartTitle: "Growth by year",
+    plLegendContrib: "Contributions",
+    plLegendInterest: "Interest",
+    plChartDesc: (y, c, i) => `Bar chart of the balance for each year. After ${y} years, ${c} was contributed and ${i} came from interest. Every year's figures are in the year-by-year table.`,
+    plYearShort: n => `Yr ${n}`,
+    plTableShow: "Year-by-year table",
+    plColYear: "Year",
+    plColContributed: "Contributed",
+    plColInterest: "Interest",
+    plColBalance: "Balance",
+    plColReal: "Today's money",
+    plSummary: (y, b, c, i) => `After ${y} years: balance ${b}, of which ${c} contributed and ${i} interest.`,
+    plErrRequired: "Please fill this in.",
+    plErrNumber: "Enter a number, for example 500.",
+    plErrRange: (min, max) => `Enter a value from ${min} to ${max}.`,
+    plErrYears: "Enter whole years from 1 to 60.",
+    plErrNeedMoney: "Enter a starting amount or a monthly contribution above 0.",
+    plDisclaimer: "Hypothetical illustration for educational purposes only. Not a prediction or a promise of returns. Not legal, tax or investment advice.",
+    plPrivacy: "Everything is calculated in your browser. Nothing you enter is stored or sent.",
     whatTitle: "What MBM Does",
     whatIntro: "Maximum Business Management means helping a business get the most from what it already has: its numbers, its online presence, its capital and its structure.",
     learnMore: "Learn more",
@@ -392,23 +557,66 @@ const COPY = {
   es: {
     navLabel: "Principal",
     langLabel: "Idioma",
-    navDesk: "Mesa de Análisis",
+    navPlanner: "Planificador patrimonial",
     navWhat: "Lo que hacemos",
     slogan: "Cataliza tu libertad financiera.",
     heroLine: "Estrategia de capital e investigación de mercado para negocios e inversionistas serios.",
-    deskEyebrow: "Gratis · Un clic",
-    deskTitle: "Mesa de Análisis",
-    tickerLabel: "Símbolo bursátil",
-    tickerPlaceholder: "p. ej. AAPL",
-    deskHint: "Escribe un símbolo como SPY, AAPL o QQQ y pulsa OK.",
-    deskShowing: t => `Mostrando ${t}.`,
-    deskEmpty: "Primero ingresa un símbolo bursátil.",
-    deskChartLoading: "Cargando gráfico…",
-    deskChartFailed: "El gráfico no pudo cargarse en este momento. Inténtalo más tarde.",
-    deskChartTitle: "Gráfico de precios de TradingView",
-    deskDisclaimer: "Gráfico proporcionado por TradingView. Los datos pueden tener retraso. Solo con fines educativos. No constituye asesoría financiera.",
-    deskPrivacy: "El gráfico se carga desde los servidores de TradingView cuando llegas a él. TradingView recibe tu dirección IP, la dirección de esta página y el símbolo mostrado, para entregar el gráfico. Según TradingView, el gráfico no instala cookies.",
-    deskPrivacyLink: "Política de Privacidad de TradingView",
+    plEyebrow: "Privado · Funciona en tu navegador",
+    plTitle: "Planificador patrimonial",
+    plIntro: "Mira cómo podría crecer un ahorro constante con el tiempo y lo que representa frente a tus ingresos.",
+    plStart: "Monto inicial (opcional)",
+    plMonthly: "Aporte mensual",
+    plRate: "Tasa de interés anual (%)",
+    plRateHint: "Hipotética. No es una promesa de rendimiento.",
+    plRateWarn: "Las tasas superiores al 12 % anual son poco comunes durante periodos largos. Úsalas con precaución.",
+    plCompounding: "Capitalización",
+    plMonthlyOpt: "Mensual",
+    plQuarterlyOpt: "Trimestral",
+    plSemiOpt: "Semestral",
+    plAnnualOpt: "Anual",
+    plYears: "Años (de 1 a 60)",
+    plTiming: "Aportes realizados al",
+    plEnd: "Final de cada mes",
+    plStartOfMonth: "Inicio de cada mes",
+    plIncome: "Ingreso bruto (opcional, para comparar)",
+    plIncomePeriod: "Periodo del ingreso",
+    plPerMonth: "al mes",
+    plPerYear: "al año",
+    plMore: "Más opciones",
+    plIncrease: "Aumento anual del aporte (%)",
+    plInflation: "Inflación (%), para ver el dinero de hoy",
+    plCalc: "Calcular",
+    plExample: "Ver un ejemplo",
+    plExampleBadge: "Valores de ejemplo: $500 al mes a un 7 % hipotético durante 30 años. Reemplázalos con los tuyos.",
+    plEmpty: "Ingresa tus cifras y selecciona Calcular.",
+    plFinal: y => `Saldo después de ${y} ${y === 1 ? "año" : "años"}`,
+    plReal: (v, p) => `En dinero de hoy (con ${p} de inflación): ${v}`,
+    plContributed: "Total aportado",
+    plInterest: "Intereses generados",
+    plContribPct: "Aporte mensual frente al ingreso",
+    plContribPctValue: p => `${p} del ingreso mensual`,
+    plBalancePct: "Saldo final frente al ingreso anual",
+    plTimes: (p, x) => `${p} · ${x} veces tu ingreso anual`,
+    plNoIncome: "Agrega tu ingreso para ver esto.",
+    plChartTitle: "Crecimiento por año",
+    plLegendContrib: "Aportes",
+    plLegendInterest: "Intereses",
+    plChartDesc: (y, c, i) => `Gráfico de barras del saldo de cada año. Después de ${y} años, se aportaron ${c} y ${i} provinieron de intereses. Las cifras de cada año están en la tabla año por año.`,
+    plYearShort: n => `Año ${n}`,
+    plTableShow: "Tabla año por año",
+    plColYear: "Año",
+    plColContributed: "Aportado",
+    plColInterest: "Intereses",
+    plColBalance: "Saldo",
+    plColReal: "Dinero de hoy",
+    plSummary: (y, b, c, i) => `Después de ${y} años: saldo de ${b}, de los cuales ${c} son aportes y ${i} intereses.`,
+    plErrRequired: "Completa este dato.",
+    plErrNumber: "Ingresa un número, por ejemplo 500.",
+    plErrRange: (min, max) => `Ingresa un valor entre ${min} y ${max}.`,
+    plErrYears: "Ingresa años completos, de 1 a 60.",
+    plErrNeedMoney: "Ingresa un monto inicial o un aporte mensual mayor que 0.",
+    plDisclaimer: "Ilustración hipotética solo con fines educativos. No es una predicción ni una promesa de rendimiento. No constituye asesoría legal, fiscal ni de inversión.",
+    plPrivacy: "Todo se calcula en tu navegador. Nada de lo que ingresas se guarda ni se envía.",
     whatTitle: "Lo que hace MBM",
     whatIntro: "Maximum Business Management significa ayudar a un negocio a sacar el máximo provecho de lo que ya tiene: sus números, su presencia en línea, su capital y su estructura.",
     learnMore: "Conocer más",
@@ -491,9 +699,7 @@ function applyLang(next) {
     el.textContent = c.services[+el.dataset.svc][el.dataset.field];
   });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  const status = document.getElementById("desk-status");
-  if (status.dataset.ticker !== undefined) renderDeskStatus(status.dataset.ticker);
-  if (typeof chartLangChanged === "function" && typeof deskChart !== "undefined") chartLangChanged();
+  if (typeof plRerender === "function") plRerender();
   renderGuides();
   try { localStorage.setItem("mbm-lang", lang); } catch (e) {}
 }
@@ -523,99 +729,181 @@ function renderGuides() {
   }));
 }
 
-function renderDeskStatus(t) {
-  const status = document.getElementById("desk-status");
-  status.dataset.ticker = t;
-  status.textContent = t ? COPY[lang].deskShowing(t) : COPY[lang].deskEmpty;
+/* Wealth Planner. All math is in assets/js/planner-math.js (tested by tools/test_planner.js).
+   Runs only in this browser: no network calls, nothing stored or sent. */
+const PL_FIELDS = {
+  start:     { id: "pl-start",     min: 0, max: 100000000, optional: true,  pct: false },
+  monthly:   { id: "pl-monthly",   min: 0, max: 1000000,   optional: false, pct: false },
+  rate:      { id: "pl-rate",      min: 0, max: 50,        optional: false, pct: true  },
+  years:     { id: "pl-years",     min: 1, max: 60,        optional: false, pct: false, whole: true },
+  income:    { id: "pl-income",    min: 0, max: 100000000, optional: true,  pct: false },
+  increase:  { id: "pl-increase",  min: 0, max: 25,        optional: true,  pct: true  },
+  inflation: { id: "pl-inflation", min: 0, max: 20,        optional: true,  pct: true  },
+};
+const PL_EXAMPLE = { start: "0", monthly: "500", rate: "7", years: "30", income: "5000", comp: "monthly", period: "month", timing: "end", increase: "", inflation: "" };
+const plMoney = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+const plCompact = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(n);
+const plPct = n => new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 }).format(n);
+const plNum = (n, d) => new Intl.NumberFormat("en-US", { maximumFractionDigits: d }).format(n);
+let plState = null;   // last successful calculation, re-rendered on language switch
+let plIsExample = false;
+
+function plRead(key) {
+  const f = PL_FIELDS[key], el = document.getElementById(f.id);
+  const raw = el.value.trim().replace(/[$,%\s]/g, "");
+  const err = document.getElementById(f.id + "-err");
+  const box = el.closest(".pl-box");
+  let msg = "";
+  let value = 0;
+  if (raw === "") {
+    if (!f.optional) msg = COPY[lang].plErrRequired;
+  } else if (!/^\d*\.?\d+$/.test(raw)) {
+    msg = COPY[lang].plErrNumber;
+  } else {
+    value = Number(raw);
+    if (f.whole && !Number.isInteger(value)) msg = COPY[lang].plErrYears;
+    else if (value < f.min || value > f.max) msg = f.whole ? COPY[lang].plErrYears : COPY[lang].plErrRange(plNum(f.min, 2), plNum(f.max, 2) + (f.pct ? "%" : ""));
+  }
+  err.textContent = msg;
+  box.classList.toggle("invalid", !!msg);
+  el.setAttribute("aria-invalid", msg ? "true" : "false");
+  return { ok: !msg, value: f.pct ? value / 100 : value, empty: raw === "" };
 }
 
-/* Research Desk chart: TradingView's free Advanced Chart (web component).
-   It runs inside a small frame of our own so the EN | ES switch can change the chart's
-   language: TradingView sets the language in its script address, and a page can
-   register the widget only once. The symbol changes live, without reloading.
-   TradingView's logo and link inside the chart must stay (TradingView Terms, Section 4). */
-var deskChart = { built: false, ready: false, frame: null, symbol: "SPY", lang: null, timer: null };
-const TV_STUDIES = [20, 40, 100].map(n => ({ id: "MASimple@tv-basicstudies", inputs: { length: n } }));
-const chartAttr = v => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-
-function setChartMsg(key) {
-  const msg = document.getElementById("chart-msg");
-  msg.dataset.i18n = key;
-  msg.textContent = COPY[lang][key];
+function plRateWarning() {
+  const raw = document.getElementById("pl-rate").value.replace(/[%,\s]/g, "");
+  document.getElementById("pl-rate-warn").hidden = !(Number(raw) > 12);
 }
 
-function deskChartFailed() {
-  if (deskChart.ready) return;
-  clearTimeout(deskChart.timer);
-  document.getElementById("desk-output").classList.remove("ready");
-  setChartMsg("deskChartFailed");
+function plCalculate() {
+  const v = {};
+  let firstBad = null;
+  for (const key of Object.keys(PL_FIELDS)) {
+    v[key] = plRead(key);
+    if (!v[key].ok && !firstBad) firstBad = PL_FIELDS[key].id;
+  }
+  if (!firstBad && v.start.value === 0 && v.monthly.value === 0) {
+    const err = document.getElementById("pl-monthly-err");
+    err.textContent = COPY[lang].plErrNeedMoney;
+    document.getElementById("pl-monthly").closest(".pl-box").classList.add("invalid");
+    firstBad = "pl-monthly";
+  }
+  plRateWarning();
+  if (firstBad) { document.getElementById(firstBad).focus(); return; }
+  const inputs = {
+    start: v.start.value, monthly: v.monthly.value, rate: v.rate.value,
+    compounding: document.getElementById("pl-comp").value, years: v.years.value,
+    timing: document.querySelector('input[name="pl-timing"]:checked').value,
+    increase: v.increase.value, inflation: v.inflation.value,
+  };
+  const result = PlannerMath.project(inputs);
+  const ratios = PlannerMath.incomeRatios(result, inputs.monthly, v.income.value, document.getElementById("pl-income-period").value);
+  plState = { inputs, result, ratios };
+  plRender(true);
 }
 
-function buildChart() {
-  const out = document.getElementById("desk-output");
-  const loc = lang === "es" ? "es" : "en";
-  deskChart.lang = loc;
-  deskChart.ready = false;
-  out.classList.remove("ready");
-  setChartMsg("deskChartLoading");
-  clearTimeout(deskChart.timer);
-  if (deskChart.frame) deskChart.frame.remove();
+function plRender(announce) {
+  if (!plState) return;
+  const { inputs, result, ratios } = plState, c = COPY[lang];
+  document.getElementById("pl-empty").hidden = true;
+  document.getElementById("pl-out").hidden = false;
+  document.getElementById("pl-badge").hidden = !plIsExample;
+  document.getElementById("pl-final-label").textContent = c.plFinal(inputs.years);
+  document.getElementById("pl-final").textContent = plMoney(result.balance);
+  const real = document.getElementById("pl-real");
+  real.hidden = !(inputs.inflation > 0);
+  real.textContent = c.plReal(plMoney(result.realBalance), plPct(inputs.inflation));
+  document.getElementById("pl-contributed").textContent = plMoney(result.contributed);
+  document.getElementById("pl-interest").textContent = plMoney(result.interest);
+  const cp = document.getElementById("pl-contrib-pct"), bp = document.getElementById("pl-balance-pct");
+  if (ratios) {
+    cp.textContent = c.plContribPctValue(plPct(ratios.contributionPctOfIncome));
+    bp.textContent = c.plTimes(plPct(ratios.balancePctOfYearlyIncome), plNum(ratios.balanceTimesYearlyIncome, 1));
+  } else {
+    cp.textContent = bp.textContent = c.plNoIncome;
+  }
+  cp.classList.toggle("muted", !ratios);
+  bp.classList.toggle("muted", !ratios);
+  plDrawChart();
+  plDrawTable();
+  if (announce) document.getElementById("pl-live").textContent = c.plSummary(inputs.years, plMoney(result.balance), plMoney(result.contributed), plMoney(result.interest));
+}
 
-  const f = document.createElement("iframe");
-  f.title = COPY[lang].deskChartTitle;
-  f.srcdoc = `<!doctype html><html lang="${loc}"><head><meta charset="utf-8">
-<style>html,body{margin:0;height:100%;background:#0A0A0A}
-tv-advanced-chart{display:block;width:100%;height:100%;--tv-widget-background-color:#0A0A0A;--tv-widget-accent-color:#2E9E62;--tv-widget-text-color:#D4D7DB;--tv-widget-font-family:Inter,system-ui,sans-serif}</style>
-<script type="module" src="https://widgets.tradingview-widget.com/w/${loc}/tv-advanced-chart.js" onerror="parent.deskChartFailed()"><\/script>
-</head><body><tv-advanced-chart theme="dark" symbol="${chartAttr(deskChart.symbol)}" interval="1D" timezone="America/New_York" chart-type="candles" allow-symbol-change studies="${chartAttr(JSON.stringify(TV_STUDIES))}"></tv-advanced-chart></body></html>`;
-  f.addEventListener("load", () => {
-    try {
-      f.contentWindow.customElements.whenDefined("tv-advanced-chart").then(() => {
-        if (deskChart.frame !== f) return;
-        clearTimeout(deskChart.timer);
-        deskChart.ready = true;
-        out.classList.add("ready");
-      });
-    } catch (e) { deskChartFailed(); }
+/* Stacked bars per year: contributions (silver) + interest (emerald). Plain SVG, no libraries. */
+function plDrawChart() {
+  const svg = document.getElementById("pl-svg");
+  const { inputs, result } = plState, rows = result.rows, c = COPY[lang];
+  const W = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 600), H = 240, L = 58, R = 8, T = 10, B = 26;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const pw = W - L - R, ph = H - T - B;
+  const max = Math.max(...rows.map(r => r.balance), 1);
+  const step = Math.pow(10, Math.floor(Math.log10(max / 4)));
+  const nice = [1, 2, 2.5, 5, 10].map(m => m * step).find(s => max / s <= 4) || step * 10;
+  const top = Math.ceil(max / nice) * nice;
+  const y = val => T + ph - (val / top) * ph;
+  const slot = pw / rows.length, bw = Math.max(1, slot * 0.72);
+  const NS = "http://www.w3.org/2000/svg";
+  const make = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const desc = document.getElementById("pl-svg-desc");
+  desc.textContent = c.plChartDesc(inputs.years, plMoney(result.contributed), plMoney(Math.max(0, result.interest)));
+  svg.replaceChildren(desc);
+  for (let g = 0; g <= top + 1e-9; g += nice) {
+    svg.append(make("line", { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: "#1E1E1E", "stroke-width": 1 }));
+    const t = make("text", { x: L - 8, y: y(g) + 4, "text-anchor": "end", fill: "#8A8F95", "font-size": 11, "font-family": "Inter, system-ui, sans-serif" });
+    t.textContent = plCompact(g);
+    svg.append(t);
+  }
+  rows.forEach((r, i) => {
+    const x = L + i * slot + (slot - bw) / 2;
+    const contrib = Math.min(r.contributed, r.balance);
+    svg.append(make("rect", { x, y: y(contrib), width: bw, height: Math.max(0, y(0) - y(contrib)), fill: "#6E7379" }));
+    if (r.balance > contrib) svg.append(make("rect", { x, y: y(r.balance), width: bw, height: Math.max(0, y(contrib) - y(r.balance)), fill: "#2E9E62" }));
   });
-  deskChart.timer = setTimeout(deskChartFailed, 15000);
-  out.append(f);
-  deskChart.frame = f;
-  deskChart.built = true;
+  const ticks = [...new Set([1, Math.ceil(rows.length / 2), rows.length])];
+  ticks.forEach(n => {
+    const t = make("text", { x: L + (n - 0.5) * slot, y: H - 8, "text-anchor": "middle", fill: "#8A8F95", "font-size": 11, "font-family": "Inter, system-ui, sans-serif" });
+    t.textContent = c.plYearShort(n);
+    svg.append(t);
+  });
 }
 
-function setChartSymbol(sym) {
-  deskChart.symbol = sym;
-  if (!deskChart.built || !deskChart.ready) { buildChart(); return; }
-  try {
-    deskChart.frame.contentDocument.querySelector("tv-advanced-chart").setAttribute("symbol", sym);
-  } catch (e) { buildChart(); }
+function plDrawTable() {
+  const { inputs, result } = plState, c = COPY[lang], real = inputs.inflation > 0;
+  const table = document.getElementById("pl-table");
+  const head = [c.plColYear, c.plColContributed, c.plColInterest, c.plColBalance].concat(real ? [c.plColReal] : []);
+  let html = "<thead><tr>" + head.map(h => `<th scope="col">${h}</th>`).join("") + "</tr></thead><tbody>";
+  for (const r of result.rows) {
+    html += `<tr><th scope="row">${r.year}</th><td>${plMoney(r.contributed)}</td><td>${plMoney(r.interest)}</td><td>${plMoney(r.balance)}</td>` + (real ? `<td>${plMoney(r.realBalance)}</td>` : "") + "</tr>";
+  }
+  table.innerHTML = html + "</tbody>";
 }
 
-/* Called from applyLang: rebuild in the new language only if the chart is already showing. */
-function chartLangChanged() {
-  if (deskChart.frame) deskChart.frame.title = COPY[lang].deskChartTitle;
-  if (deskChart.built && deskChart.lang !== (lang === "es" ? "es" : "en")) buildChart();
+function plRerender() {
+  if (!plState) return;
+  plRender(false);
+  for (const key of Object.keys(PL_FIELDS)) {           // re-translate any visible errors
+    const err = document.getElementById(PL_FIELDS[key].id + "-err");
+    if (err.textContent) plRead(key);
+  }
 }
 
-/* Lazy load: build the chart when the Research Desk comes near the screen. */
-(function () {
-  const out = document.getElementById("desk-output");
-  if (!("IntersectionObserver" in window)) { window.addEventListener("load", () => { if (!deskChart.built) buildChart(); }); return; }
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { io.disconnect(); if (!deskChart.built) buildChart(); }
-  }, { rootMargin: "300px 0px" });
-  io.observe(out);
-})();
+document.getElementById("pl-form").addEventListener("submit", e => { e.preventDefault(); plIsExample = false; plCalculate(); });
+document.getElementById("pl-rate").addEventListener("input", plRateWarning);
+let plResizeTimer;
+window.addEventListener("resize", () => { clearTimeout(plResizeTimer); plResizeTimer = setTimeout(() => { if (plState) plDrawChart(); }, 150); });
+document.getElementById("pl-form").addEventListener("input", () => { if (plIsExample) { plIsExample = false; document.getElementById("pl-badge").hidden = true; } });
+document.getElementById("pl-example").addEventListener("click", () => {
+  const set = (id, val) => { document.getElementById(id).value = val; };
+  set("pl-start", PL_EXAMPLE.start); set("pl-monthly", PL_EXAMPLE.monthly); set("pl-rate", PL_EXAMPLE.rate);
+  set("pl-years", PL_EXAMPLE.years); set("pl-income", PL_EXAMPLE.income); set("pl-increase", PL_EXAMPLE.increase); set("pl-inflation", PL_EXAMPLE.inflation);
+  set("pl-comp", PL_EXAMPLE.comp); set("pl-income-period", PL_EXAMPLE.period);
+  document.querySelector(`input[name="pl-timing"][value="${PL_EXAMPLE.timing}"]`).checked = true;
+  plCalculate();
+  plIsExample = !!plState;
+  document.getElementById("pl-badge").hidden = !plIsExample;
+});
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
-
-document.getElementById("desk-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const t = document.getElementById("ticker").value.trim().toUpperCase().replace(/[^A-Z0-9.:_!\-]/g, "");
-  renderDeskStatus(t);
-  if (t) setChartSymbol(t);
-});
 
 /* Deep links: #resources, #about, #membership (and #what) open their dropdown and scroll to it. */
 function openFromHash(hash, instant) {
